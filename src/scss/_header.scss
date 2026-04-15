@@ -1,0 +1,133 @@
+@use 'variables' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: $color-white;
+  border-bottom: 2px solid #f9dede;
+  height: $header-height;
+
+  &__container {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  &__logo {
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: $color-primary;
+    flex-shrink: 0;
+    transition: opacity $transition-base;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+
+  &__nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__action-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: $color-primary;
+    transition: background-color $transition-base, color $transition-base;
+
+    &:hover {
+      background-color: $color-bg;
+    }
+  }
+
+  &__cart-btn {
+    position: relative;
+  }
+
+  &__cart-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    background-color: $color-cart-badge;
+    color: $color-white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.nav {
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xl;
+  }
+
+  &__link {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $color-secondary;
+    transition: color $transition-base;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &--active {
+      color: $color-primary;
+      border-bottom-color: $color-primary;
+    }
+  }
+}
+
+@media (max-width: $bp-tablet) {
+  .header {
+    &__nav {
+      display: none;
+    }
+
+    &__container {
+      justify-content: space-between;
+    }
+  }
+}
+
+@media (max-width: $bp-mobile) {
+  .header {
+    &__action-btn {
+      width: 34px;
+      height: 34px;
+    }
+  }
+}

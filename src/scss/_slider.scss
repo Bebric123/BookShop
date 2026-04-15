@@ -1,0 +1,174 @@
+@use 'variables' as *;
+
+.hero {
+  padding: $spacing-lg 0;
+  position: relative; // anchor for pink card
+  overflow: hidden;   // prevent horizontal scroll from pink card
+
+  // Centered slider area, stays inside the container
+  &__center {
+    position: relative;
+    z-index: 1;
+  }
+
+  // Wraps slider + overlapping purple card
+  &__slider-wrap {
+    position: relative;
+  }
+
+  // Shared card base
+  &__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: $spacing-md;
+    cursor: pointer;
+    border-radius: 0;
+    transition: opacity $transition-base;
+
+    &:hover {
+      opacity: 0.88;
+    }
+  }
+
+  &__card-text {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+    color: $color-primary;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__card-arrow {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  // Purple — overlaps right edge of slider (inside hero__slider-wrap)
+  &__card--purple {
+    position: absolute;
+    top: 50px;
+    right: -50px; // 110px outside slider-wrap = sticks into the gap to the right of slider
+    width: 140px;
+    height: 20%;
+    background-color: #9b9fcc;
+    z-index: 5;
+  }
+
+  // Pink — pinned to right wall of the page, vertically in lower half of slider
+  &__card--pink {
+    position: absolute;
+    right: 0;
+    bottom: $spacing-xl; // distance from bottom of hero section
+    width: 80px;
+    height: 200px;
+    background-color: #e96db0;
+    z-index: 4;
+  }
+}
+
+.slider {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  // aspect-ratio matches the majority of banner images (1120×702)
+  aspect-ratio: 1120 / 702;
+
+  &__track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease;
+  }
+
+  &__slide {
+    min-width: 100%;
+    position: relative;
+    overflow: hidden;
+
+    &--1 { background-color: #fce8ea; }
+    &--2 { background-color: #e8ecfc; }
+    &--3 { background-color: #e8fce8; }
+  }
+
+  // Image fills the slide; background-color shows as fallback if image is missing
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(30, 45, 61, 0.25);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color $transition-base, transform $transition-base;
+
+    &:hover {
+      background-color: rgba(30, 45, 61, 0.5);
+    }
+
+    &--active {
+      background-color: $color-primary;
+      transform: scale(1.2);
+    }
+  }
+}
+
+@media (max-width: $bp-tablet) {
+  .hero {
+    overflow: visible;
+
+    &__card--purple {
+      position: static;
+      width: 100%;
+      height: 80px;
+      margin-top: $spacing-md;
+    }
+
+    &__card--pink {
+      position: static;
+      width: 100%;
+      height: 80px;
+      margin-top: $spacing-sm;
+    }
+  }
+
+  .slider {
+    aspect-ratio: 1120 / 702;
+    max-height: 320px;
+  }
+}
+
+@media (max-width: $bp-mobile) {
+  .hero {
+    padding: $spacing-md 0;
+  }
+
+  .slider {
+    aspect-ratio: 1120 / 702;
+    max-height: 220px;
+  }
+}

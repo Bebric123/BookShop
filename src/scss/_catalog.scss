@@ -1,0 +1,144 @@
+@use 'variables' as *;
+
+.catalog {
+  padding: $spacing-xxl 0;
+  background-color: $color-white;
+
+  &__container {
+    display: flex;
+    align-items: stretch; // sidebar fills full height of content
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0; // no padding — sidebar flush left
+  }
+
+  &__sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background-color: #ebebf3;
+    padding: $spacing-xl $spacing-lg;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    padding: $spacing-xl $spacing-lg $spacing-xl 0;
+    margin-left: -28px; // book cards overlap the sidebar's right edge
+    position: relative;
+    z-index: 1;
+  }
+
+  &__load-more {
+    display: flex;
+    justify-content: center;
+    margin-top: $spacing-xl;
+  }
+
+  &__loading {
+    display: flex;
+    justify-content: center;
+    padding: $spacing-xl;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.categories {
+  &__item {
+    padding: $spacing-sm $spacing-sm;
+    color: $color-secondary;
+    font-size: $font-size-base;
+    cursor: pointer;
+    transition: color $transition-base;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    line-height: 1.5;
+
+    &:hover {
+      color: $color-primary;
+    }
+
+    &--active {
+      color: $color-primary;
+      font-weight: 700;
+    }
+  }
+
+  &__bullet {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: $color-primary;
+    flex-shrink: 0;
+    opacity: 0;
+
+    .categories__item--active & {
+      opacity: 1;
+    }
+  }
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-lg;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: $bp-tablet) {
+  .catalog {
+    &__container {
+      flex-direction: column;
+    }
+
+    &__sidebar {
+      width: 100%;
+      padding: $spacing-md;
+    }
+
+    &__content {
+      margin-left: 0;
+      padding: $spacing-md;
+    }
+  }
+
+  .categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+
+    &__item {
+      padding: 5px $spacing-sm;
+      border: 1px solid #c8c8dc;
+      border-radius: 20px;
+      background-color: $color-white;
+
+      &--active {
+        background-color: $color-primary;
+        color: $color-white;
+        border-color: $color-primary;
+      }
+    }
+
+    &__bullet {
+      display: none;
+    }
+  }
+
+  .books-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: $bp-mobile) {
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+}

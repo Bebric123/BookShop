@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="header">
+    <div class="header__container container">
+      <a href="#" class="header__logo">Bookshop</a>
+      <nav class="header__nav nav">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="#" class="nav__link nav__link--active">Books</a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link">Audiobooks</a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link">Stationery &amp; Gifts</a>
+          </li>
+          <li class="nav__item">
+            <a href="#" class="nav__link">Blog</a>
+          </li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="header__action-btn" type="button" aria-label="Login">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+        <button class="header__action-btn" type="button" aria-label="Search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+        <button class="header__action-btn header__cart-btn" type="button" aria-label="Cart" id="cart-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="header__cart-badge" id="cart-badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <!-- slider is centered in container -->
+      <div class="hero__center container">
+        <div class="hero__slider-wrap">
+          <div class="slider" id="slider">
+            <div class="slider__track" id="slider-track">
+              <div class="slider__slide slider__slide--1">
+                <img class="slider__image" src="./assets/banner.png" alt="Black Friday Sale" />
+              </div>
+              <div class="slider__slide slider__slide--2">
+                <img class="slider__image" src="./assets/banner2.png" alt="New arrivals" />
+              </div>
+              <div class="slider__slide slider__slide--3">
+                <img class="slider__image" src="./assets/banner3.png" alt="Editor's choice" />
+              </div>
+            </div>
+            <div class="slider__dots" id="slider-dots"></div>
+          </div>
+          <!-- Purple card: overlaps right edge of slider -->
+          <a href="#" class="hero__card hero__card--purple">
+            <span class="hero__card-text">Change old book on new</span>
+            <span class="hero__card-arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <!-- Pink card: outside container, at right edge of viewport -->
+      <a href="#" class="hero__card hero__card--pink">
+        <span class="hero__card-text">Top 100 books 2024</span>
+        <span class="hero__card-arrow">→</span>
+      </a>
+    </section>
+
+    <section class="catalog">
+      <div class="catalog__container">
+        <aside class="catalog__sidebar">
+          <ul class="categories" id="categories-list">
+            <li class="categories__item categories__item--active" data-category="Architecture">
+              <span class="categories__bullet"></span>Bestsellers
+            </li>
+            <li class="categories__item" data-category="Art">Art &amp; Fashion</li>
+            <li class="categories__item" data-category="Biography">Biography</li>
+            <li class="categories__item" data-category="Business">Business</li>
+            <li class="categories__item" data-category="Children">Children's</li>
+            <li class="categories__item" data-category="Education">Education</li>
+            <li class="categories__item" data-category="Fiction">Fiction &amp; Poetry</li>
+            <li class="categories__item" data-category="Drama">Film, TV &amp; Drama</li>
+            <li class="categories__item" data-category="Food">Food &amp; Drink</li>
+            <li class="categories__item" data-category="Health">Health &amp; Wellbeing</li>
+            <li class="categories__item" data-category="History">History &amp; Politics</li>
+            <li class="categories__item" data-category="Humor">Humour</li>
+            <li class="categories__item" data-category="Science">Science</li>
+            <li class="categories__item" data-category="Travel">Travel &amp; Holiday</li>
+          </ul>
+        </aside>
+        <div class="catalog__content">
+          <div class="books-grid" id="books-grid"></div>
+          <div class="catalog__load-more">
+            <button class="btn btn--load-more" id="load-more-btn" type="button" hidden>Load more</button>
+          </div>
+          <div class="catalog__loading" id="catalog-loading" hidden>
+            <span class="loader"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
